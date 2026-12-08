@@ -1,0 +1,11 @@
+Bob←{
+    s←⍵~' ',⎕UCS 9 10 13 
+
+    0=≢s:'Fine. Be that way!'
+    question←'?'=⊃⌽s
+    yell←(s≡1⎕C s)∧s≢⎕C s 
+    yell∧question:'Calm down, I know what I''m doing!'
+    yell:'Whoa, chill out!'
+    question:'Sure.'
+    'Whatever.'
+}
