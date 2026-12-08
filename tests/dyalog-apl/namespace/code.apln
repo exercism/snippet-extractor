@@ -1,0 +1,18 @@
+⍝ Encodes and decodes text with the affine cipher.
+:Namespace AffineCipher
+
+    Encode←{
+        a b←⍺
+        1≠a∨26:'a and m must be coprime.'⎕SIGNAL 11
+        c←{26|b+a×⍵}Map ⍵
+        1↓∊' ',¨(⌈5÷⍨⍳≢c)⊆c
+    }
+
+    Map←{
+    ⍝ Keeps the letters and digits of ⍵, in lower case
+        abc←¯1⎕C ⎕A
+        t←t/⍨(t←¯1⎕C ⍵)∊abc,⎕D
+        t
+    }
+
+:EndNamespace

@@ -1,0 +1,13 @@
+⍝ Bob replies to whatever is said to him.
+Bob←{
+    ⍝ ⍵ is what is said to Bob
+    s←⍵~' ',⎕UCS 9 10 13 ⍝ drop the whitespace
+
+    0=≢s:'Fine. Be that way!'
+    question←'?'=⊃⌽s
+    yell←(s≡1⎕C s)∧s≢⎕C s ⍝ has letters, and all are uppercase
+    yell∧question:'Calm down, I know what I''m doing!'
+    yell:'Whoa, chill out!'
+    question:'Sure.'
+    'Whatever.'
+}
